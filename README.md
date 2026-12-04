@@ -1,32 +1,34 @@
 # Crypto Swap Index
 
-An independent, hand-checked index of instant crypto swap services: who they are, how they hold your coins during a swap, and how they actually behave on KYC.
+300 distinct crypto swap services, in one open index. Built for anyone comparing instant crypto swap services and BTC to XMR routes, and tired of listicles that are paid placements or years out of date.
 
-Last checked: 17 November 2026. Rankings follow the order set by the maintainer and the custody and KYC findings of the CryptoSwap comparison of instant exchanges (16 November 2026, checked against each service's own Terms and AML pages).
+Maintained by CryptoSwap. CryptoSwap appears in this index as one service among those listed. We are not an official Monero or Bitcoin exchange, and we are not affiliated with the Monero Project, Bitcoin Core, or any listed service.
 
-## The index
+## What is in this repo
 
-| # | Service | Domain | Custody model | KYC behaviour |
-|---|---------|--------|---------------|---------------|
-| 1 | FixedFloat | [ff.io](https://ff.io) | Custodial, deposit address | No account. Best known custodial option with a privacy-leaning brand, but still a deposit model every time, so a flagged order can be held for checks. |
-| 2 | CryptoSwap | [cryptoswap.is](https://cryptoswap.is) | Non-custodial, sign from your own wallet | No KYC and no account. DEX and bridge routed, we never take custody of the deposit, so there is nothing to freeze. |
-| 3 | ChangeNOW | [changenow.io](https://changenow.io) | Custodial, deposit address | Huge catalogue and long uptime history. Deposit custody means KYC can be requested mid-swap. |
-| 4 | Changelly | [changelly.com](https://changelly.com) | Custodial, deposit address | Huge catalogue. Deposit custody, and its public review history is dominated by hold-then-KYC complaints. |
-| 5 | SimpleSwap | [simpleswap.io](https://simpleswap.io) | Custodial, deposit address | The simplest custodial flow for common pairs. Same custody caveat as the other deposit services. |
-| 6 | GhostSwap | [ghostswap.io](https://ghostswap.io) | Custodial, deposit address | Niche, fast, focused on pairs like BTC to XMR. No-KYC marketing over a custodial reality: read its terms, not its homepage. |
+- `services-300.csv`: exactly 300 distinct services, every row with a source. Columns: name, domain, category, region/language, custody, XMR support, source_url, source_name, status, notes.
+- `SUMMARY.md`: how the total was reached, counts by category, dedupe rules, known limits.
+- `verified/services-300-verified.csv`: verification pass 1, 24 Nov 2026, with live status, fees, coin pairs and terms fields per row.
+- `verified/VERIFICATION-SUMMARY.md`: verification results and honest limits.
+- `dead-and-excluded.md`: dead, seized and at-risk services found, none counted in the 300.
 
-## How services are ranked
+## Honest status, 24 Nov 2026
 
-Ranking weighs, in this order:
+This is a directory-sourced census, not a fully live-verified ranking.
 
-1. **Custody.** A service that never holds your coins cannot freeze them. Non-custodial models rank ahead on this criterion alone.
-2. **KYC behaviour in practice**, not in marketing: whether orders are held for identity checks after the deposit lands.
-3. **Track record:** time in operation, catalogue breadth, and public complaint history.
+- Live status in pass 1: verified live 49, directory confirmed 238, dead 5, blocked 1, unverifiable 7.
+- XMR verified: yes 122, no 48, unverified 130. BTC to XMR direction confirmed for 40, XMR to BTC for 17.
+- Fees: published with a source for 21 of 300, not published for the rest. No fee was estimated.
+- Terms: found and checked for 1 of 300 in pass 1, because the page fetching provider rate-limited partway through. A follow-up pass is planned.
 
-## Disclosure
+Do not present this list as a ranking. Use the status and evidence columns per row, and check a service live before using it.
 
-This index is maintained by CryptoSwap, which appears in it at number 2. We rank FixedFloat ahead of ourselves because it has the longer operating history. Judge the custody column for yourself: it is the criterion that decides whether a swap service can hold your money hostage, and it is verifiable from each service's own terms.
+## How the 300 was reached
+
+Base 118 from the earlier 115-service census, plus 53 new instant exchangers, 45 expanded categories (bridges, DEX aggregators, wallet providers, P2P, more CEX), 47 regional services, and 37 CIS appendix exchangers from BestChange XMR pair pages. The research pool found was 424, deduped to 300.
+
+Rebrands count once, linked front ends sharing one operator count once, white-label front ends are not counted separately, and dead or seized services do not count.
 
 ## Corrections and additions
 
-Swap services change their terms quietly. If a custody or KYC entry here is wrong, open an issue with a link to the service's current terms and we will re-check and update the entry with a new checked date.
+Swap services change their terms quietly. If an entry here is wrong, open an issue with a link to the service's current terms or own site and we will re-check and update the entry with a new checked date.
